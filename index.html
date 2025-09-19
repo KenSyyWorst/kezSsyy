@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>你好</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+            color: white;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        img {
+            border: 3px solid black;
+            border-radius: 10px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <video class="video-bg" autoplay loop muted>
+        <source src="bg.mp4" type="video/mp4">
+        瀏覽器不支援影片
+    </video>
+
+    <div class="content">
+        <h1 style="text-align: center; color: red;">雨後初霽的太陽</h1>
+
+        <h4>身份</h4>
+        <ul>
+            <li>名字：蕭燕</li>
+            <li>地址：小村莊</li>
+            <li>興趣：無</li>
+        </ul>
+
+        <img src="1.jpg" alt="foto">
+    </div>
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const content = document.querySelector('.content');
+        content.style.opacity = 0;
+        content.style.transition = 'opacity 2s ease-in-out';
+        setTimeout(() => {
+            content.style.opacity = 1;
+        }, 300);
+    });
+</script>
+
+</body>
+</html>
